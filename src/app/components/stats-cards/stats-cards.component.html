@@ -1,0 +1,16 @@
+<div class="stats-grid">
+  @for (card of cards; track card.label) {
+    <mat-card class="stat-card" appearance="outlined">
+      <mat-card-content class="stat-card-content">
+        <div class="stat-icon-wrap" [class]="card.colorClass">
+          <mat-icon>{{ card.icon }}</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ card.value }}</span>
+          <span class="stat-label">{{ card.label }}</span>
+          <span class="stat-desc">{{ card.description }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

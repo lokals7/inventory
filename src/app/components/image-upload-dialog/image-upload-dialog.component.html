@@ -1,0 +1,97 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>photo_camera</mat-icon>
+  Location Photo — {{ data.item.name }}
+</h2>
+
+<mat-dialog-content class="dialog-content">
+
+  <!-- ── Image preview ─────────────────────────────────────── -->
+  @if (previewUrl) {
+    <div class="preview-wrap">
+      <img [src]="previewUrl" alt="Location proof photo" class="preview-img" />
+      <div class="preview-bar">
+        <span class="preview-label">
+          <mat-icon>check_circle</mat-icon>
+          Photo saved
+        </span>
+        <div class="preview-bar-actions">
+          <button mat-stroked-button (click)="triggerFileInput()" aria-label="Change photo">
+            <mat-icon>swap_horiz</mat-icon>
+            Change
+          </button>
+          <button mat-stroked-button color="warn" (click)="removeImage()" aria-label="Remove photo">
+            <mat-icon>delete_outline</mat-icon>
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ── Drop zone (shown when no preview) ─────────────────── -->
+  @if (!previewUrl) {
+    <div
+      class="drop-zone"
+      [class.dragging]="isDragging"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+      (click)="triggerFileInput()"
+      (keydown.enter)="triggerFileInput()"
+      role="button"
+      tabindex="0"
+      aria-label="Upload location photo. Click or drag and drop an image here."
+    >
+      <mat-icon class="drop-icon">{{ isDragging ? 'file_download' : 'add_a_photo' }}</mat-icon>
+      <p class="drop-title">{{ isDragging ? 'Drop image here' : 'Click or drag & drop' }}</p>
+      <p class="drop-hint">PNG · JPG · WEBP · up to 5 MB</p>
+      <button
+        mat-stroked-button
+        class="browse-btn"
+        (click)="$event.stopPropagation(); triggerFileInput()"
+        aria-label="Browse for image file"
+      >
+        <mat-icon>folder_open</mat-icon>
+        Browse files
+      </button>
+    </div>
+  }
+
+  <!-- ── Hidden file input ──────────────────────────────────── -->
+  <input
+    #fileInput
+    type="file"
+    accept="image/*"
+    (change)="onFileSelected($event)"
+    class="hidden-input"
+    aria-label="Choose image file"
+  />
+
+  <!-- ── Error message ─────────────────────────────────────── -->
+  @if (errorMessage) {
+    <div class="error-banner" role="alert">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+  }
+
+  <!-- ── Help text ─────────────────────────────────────────── -->
+  <p class="help-text">
+    <mat-icon>info_outline</mat-icon>
+    This photo serves as proof of the item's location in your home. It is stored locally on this device.
+  </p>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="!hasChanges"
+    (click)="save()"
+  >
+    <mat-icon>save</mat-icon>
+    {{ previewUrl ? 'Save Photo' : (hasChanges ? 'Remove Photo' : 'Save Photo') }}
+  </button>
+</mat-dialog-actions>

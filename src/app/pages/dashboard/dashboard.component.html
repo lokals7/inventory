@@ -1,0 +1,10 @@
+<div class="dashboard">
+  <app-stats-cards [stats]="stats()" />
+
+  <app-item-list
+    [items]="items()"
+    (editItem)="onEditItem($event)"
+    (deleteItem)="onDeleteItem($event)"
+    (uploadPhoto)="onUploadPhoto($event)"
+  />
+</div>

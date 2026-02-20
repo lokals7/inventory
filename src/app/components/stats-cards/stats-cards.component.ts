@@ -33,28 +33,28 @@ export class StatsCardsComponent {
         value: this.stats.totalItems,
         icon: 'inventory_2',
         colorClass: 'stat-primary',
-        description: 'tracked items',
+        description: 'Tracked items',
       },
       {
         label: 'Categories',
         value: this.stats.totalCategories,
         icon: 'category',
         colorClass: 'stat-accent',
-        description: 'unique categories',
+        description: 'Unique categories',
       },
       {
         label: 'Locations',
         value: this.stats.totalLocations,
         icon: 'place',
         colorClass: 'stat-success',
-        description: 'rooms & areas',
+        description: 'Rooms & Areas',
       },
       {
         label: 'Low Stock',
         value: this.stats.lowStockItems,
         icon: 'warning',
         colorClass: 'stat-warn',
-        description: 'need restocking',
+        description: 'Need restocking',
       },
     ];
   }
